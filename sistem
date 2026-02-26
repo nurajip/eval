@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Evaluasi Midis SUN Ritel 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+        NARRATIVE PLAN SUMMARY:
+        1. Intro/Hook: High-level summary of the report (Stable & Reliable).
+        2. Ecosystem: Breakdown of the 28 Partners.
+        3. Operational Excellence: Highlight 100% readiness in Primary Market.
+        4. Modernization: Status of API Payment & Papua Code updates.
+        5. Feature Gap Analysis: Secondary Market & Account Changes.
+        6. Future Roadmap: Strategic plans for the next 12 months.
+        7. Challenges: 2025 operational constraints and solutions.
+        
+        VISUALIZATION CHOICES (NO SVG):
+        - Partner Composition -> Goal: Compare -> Doughnut Chart (Chart.js)
+        - Primary Market Stats -> Goal: Inform -> Bar Chart (Chart.js)
+        - Implementation Status -> Goal: Compare -> Horizontal Stacked Bar (Chart.js)
+        - Secondary Market -> Goal: Compare -> Grouped Bar Chart (Chart.js)
+        - Future Plans -> Goal: Organize -> HTML Grid Cards
+        
+        PALETTE: "Tech Blue & Vibrant Orange"
+        - Primary: #1e3a8a (Deep Blue)
+        - Secondary: #0ea5e9 (Sky Blue)
+        - Accent: #f97316 (Vibrant Orange)
+        - Neutral: #f1f5f9 (Slate Light)
+    -->
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+            color: #334155; /* Slate 700 */
+        }
+        
+        /* Chart Container Styling - Mandatory Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%; /* Flexible within grid */
+            height: 350px;
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Specific height adjustments for mobile/desktop */
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight">Evaluasi Sistem Midis SUN Ritel</h1>
+                    <p class="mt-2 text-blue-100 text-sm font-medium">Laporan Pemutakhiran & Kesiapan Operasional</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-right hidden md:block">
+                    <div class="text-2xl font-bold">28</div>
+                    <div class="text-xs text-blue-200 uppercase tracking-wider">Mitra Distribusi</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <!-- Executive Summary -->
+        <section class="bg-white rounded-xl shadow-md p-8 border-l-8 border-orange-500">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">Executive Summary: Reliable</h2>
+            <p class="text-lg text-gray-600 leading-relaxed">
+                Berdasarkan evaluasi terhadap 28 Mitra Distribusi (Midis), sistem elektronik SUN Ritel berada dalam kondisi 
+                <span class="font-bold text-blue-700">sangat memadai</span>. Seluruh operasional pasar perdana berjalan 100% lancar. 
+                Fokus utama saat ini bergeser pada modernisasi sistem melalui API Pembayaran otomatis dan pemutakhiran data administratif.
+            </p>
+        </section>
+
+        <!-- Section 1: The Ecosystem & Primary Market Readiness -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Card: Partner Composition -->
+            <div class="bg-white rounded-xl shadow-md p-6 flex flex-col">
+                <div class="mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-gray-800">Ekosistem Mitra Distribusi</h3>
+                    <p class="text-sm text-gray-500 mt-1">Komposisi 28 institusi yang dievaluasi.</p>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Evaluasi mencakup tiga kategori utama institusi keuangan. Dominasi sektor perbankan menunjukkan peran krusialnya dalam distribusi SUN ritel, didukung oleh Sekuritas dan Fintech APERD.
+                </p>
+                <div class="flex-grow flex items-center justify-center w-full">
+                    <div class="chart-container">
+                        <canvas id="ecosystemChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card: Primary Market Performance -->
+            <div class="bg-white rounded-xl shadow-md p-6 flex flex-col">
+                <div class="mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-gray-800">Kinerja Pasar Perdana</h3>
+                    <p class="text-sm text-gray-500 mt-1">Tingkat keberhasilan operasional.</p>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Seluruh tahapan utama—mulai dari registrasi investor, pemesanan, pembayaran, hingga <em>early redemption</em>—memiliki kemammpuan operasional sempurna (100%) di seluruh kategori Midis.
+                </p>
+                <div class="flex-grow flex items-center justify-center w-full">
+                    <div class="chart-container">
+                        <canvas id="readinessChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Modernization Status (API & Papua Code) -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Transformasi Digital & Pemutakhiran</h2>
+                <p class="text-gray-600 mt-2">
+                    Transisi dari mekanisme manual (Pull) ke otomatis (Push API) dan penyesuaian kode wilayah adalah prioritas utama untuk meningkatkan akurasi data investor.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="chart-container h-96">
+                    <canvas id="implementationChart"></canvas>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 text-center">
+                    <div class="p-4 bg-blue-50 rounded-lg">
+                        <span class="block text-3xl font-bold text-blue-700">82%</span>
+                        <span class="text-sm text-gray-600">Implementasi API Pembayaran</span>
+                    </div>
+                    <div class="p-4 bg-green-50 rounded-lg">
+                        <span class="block text-3xl font-bold text-green-700">86%</span>
+                        <span class="text-sm text-gray-600">Pembaruan Kode Wilayah</span>
+                    </div>
+                    <div class="p-4 bg-orange-50 rounded-lg">
+                        <span class="block text-3xl font-bold text-orange-600">89%</span>
+                        <span class="text-sm text-gray-600">Fitur Perubahan Rekening</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Feature Gap Analysis (Secondary Market) -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Text Context -->
+            <div class="lg:col-span-1 space-y-6">
+                <h2 class="text-2xl font-bold text-gray-900">Akses Pasar Sekunder</h2>
+                <div class="prose text-gray-600">
+                    <p>
+                        Fitur pasar sekunder pada aplikasi telah tersedia pada sebagian besar Midis.
+                    </p>
+                    <p>
+                        <strong>Mitigasi:</strong> Sementara Midis lainnya masih dapat memfasilitasi transaksi melalui kantor cabang, Relationship Manager/Customer Service, atau kerja sama dengan PPE-EBUS.
+                    </p>
+                </div>
+                <div class="bg-blue-900 text-white p-6 rounded-lg shadow-lg">
+                    <div class="text-lg font-semibold mb-2">Peluang Pengembangan</div>
+                    <p class="text-blue-200 text-sm">
+                        Ketersediaan fitur pasar sekunder secara langsung melalui aplikasi menjadi penting untuk meningkatkan kemudahan akses investor, likuiditas transaksi, serta mendukung pengembangan dan pendalaman pasar SBN Ritel secara lebih luas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chart Visualization -->
+            <div class="lg:col-span-2 bg-white rounded-xl shadow-md p-6">
+                <div class="mb-4 border-b pb-2">
+                    <h3 class="text-lg font-bold text-gray-800">Ketersediaan Fitur Jual/Beli di Aplikasi</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="secondaryMarketChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+       ```html
+<!-- Section 4: Future Roadmap -->
+<section>
+    <div class="mb-8 text-center max-w-3xl mx-auto">
+        <h2 class="text-2xl font-bold text-gray-900">Peta Jalan Pengembangan Sistem Midis (6–12 Bulan ke Depan)</h2>
+        <p class="text-gray-600 mt-2">
+            Sebanyak 16 Midis menyampaikan rencana pengembangan yang berfokus pada penguatan integrasi sistem, digitalisasi layanan, dan peningkatan efisiensi proses end-to-end transaksi SBN Ritel.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Roadmap Item 1 -->
+        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-blue-500 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-blue-100 p-2 rounded-full text-blue-600 font-bold text-xl mr-3">1</div>
+                <h4 class="font-bold text-gray-800">Penguatan Integrasi API</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+                Penguatan integrasi API Pembayaran melalui mekanisme push notification untuk meningkatkan kecepatan dan akurasi pembaruan status completed order.
+            </p>
+        </div>
+        <!-- Roadmap Item 2 -->
+        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-cyan-500 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-cyan-100 p-2 rounded-full text-cyan-600 font-bold text-xl mr-3">2</div>
+                <h4 class="font-bold text-gray-800">Pengembangan Platform Digital</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+                Pengembangan dan optimalisasi kanal transaksi, termasuk penambahan channel web, mobile banking, serta aktivasi fitur pada aplikasi existing.
+            </p>
+        </div>
+        <!-- Roadmap Item 3 -->
+        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-indigo-500 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-indigo-100 p-2 rounded-full text-indigo-600 font-bold text-xl mr-3">3</div>
+                <h4 class="font-bold text-gray-800">Integrasi Workflow Transaksi</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+                Penyempurnaan integrasi alur pemesanan hingga pembayaran dalam satu workflow yang lebih terpadu, termasuk dukungan untuk sub-Midis.
+            </p>
+        </div>
+        <!-- Roadmap Item 4 -->
+        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-green-500 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-green-100 p-2 rounded-full text-green-600 font-bold text-xl mr-3">4</div>
+                <h4 class="font-bold text-gray-800">Dukungan SUN Valas</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+                Penyiapan sistem untuk mendukung pengembangan instrumen SUN Valas (ORIVA) serta penyesuaian fitur terkait opsi mata uang.
+            </p>
+        </div>
+        <!-- Roadmap Item 5 -->
+        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-purple-500 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-purple-100 p-2 rounded-full text-purple-600 font-bold text-xl mr-3">5</div>
+                <h4 class="font-bold text-gray-800">Modernisasi Core System</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+                Rencana transformasi dan modernisasi core system wealth management guna integrasi produk investasi dalam satu platform terpadu.
+            </p>
+        </div>
+        <!-- Roadmap Item 6 -->
+        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-pink-500 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+                <div class="bg-pink-100 p-2 rounded-full text-pink-600 font-bold text-xl mr-3">6</div>
+                <h4 class="font-bold text-gray-800">Penyempurnaan UI/UX Layanan</h4>
+            </div>
+            <p class="text-sm text-gray-600">
+                Pembaruan antarmuka dan pengalaman pengguna untuk meningkatkan kemudahan akses dan kenyamanan investor dalam bertransaksi SBN Ritel secara digital.
+            </p>
+        </div>
+    </div>
+</section>
+
+        <!-- Section 5: Challenges & Action Plan -->
+        <section class="bg-gray-800 text-white rounded-xl shadow-xl p-8 mb-10">
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/3">
+                    <h3 class="text-2xl font-bold text-orange-400 mb-2">Kendala Utama 2025</h3>
+                    <p class="text-gray-300">
+                        Isu yang disampaikan Midis adalah keterbatasan waktu pengecekan status SID (Single Investor Identification).
+                    </p>
+                </div>
+                <div class="md:w-2/3 grid gap-4">
+                    <div class="bg-gray-700 p-4 rounded-lg flex items-start">
+                        <span class="text-red-400 text-xl font-bold mr-3">!</span>
+                        <div>
+                            <h4 class="font-bold text-gray-100">Masalah</h4>
+                            <p class="text-sm text-gray-300">Pembatasan pengecekan status SID (Active/Inactive) hanya pada periode penawaran berpotensi menghambat percepatan penyelesaian kendala registrasi nasabah.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded-lg flex items-start">
+                        <span class="text-green-400 text-xl font-bold mr-3">✓</span>
+                        <div>
+                            <h4 class="font-bold text-gray-100">Solusi & Rekomendasi</h4>
+                            <ul class="text-sm text-gray-300 list-disc list-inside mt-1">
+                               <li>Terkait pengecekan status SID di luar masa penawaran perlu pertimbangan dan kejelasan penanggung jawab layanan (SUN/SBSN).</li>
+<li>Pembaruan dokumen teknis (techdoc) secara berkala dan terinformasikan secara resmi kepada Midis.</li>
+<li>Penyampaian data rekonsiliasi sebelum pukul 12.00 WIB untuk mendukung proses verifikasi dan mitigasi kendala operasional.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-500 text-sm py-8 border-t">
+            <p>© 2025 Direktorat Surat Utang Negara - DJPPR. Laporan Evaluasi Internal.</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- UTILITY: Label Wrapping Logic (Mandatory) ---
+        function wrapLabel(label, maxLength = 16) {
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLength) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- GLOBAL CHART CONFIG ---
+        Chart.defaults.font.family = "'Roboto', sans-serif";
+        Chart.defaults.color = '#64748b'; // Slate 500
+        Chart.defaults.scale.grid.color = '#e2e8f0'; // Slate 200
+
+        // Common Tooltip Config with Multiline Support
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Ecosystem (Doughnut) ---
+        const ctxEcosystem = document.getElementById('ecosystemChart').getContext('2d');
+        new Chart(ctxEcosystem, {
+            type: 'doughnut',
+            data: {
+                labels: ['Perbankan', 'Sekuritas', 'Fintech APERD'],
+                datasets: [{
+                    data: [18, 6, 4],
+                    backgroundColor: ['#1e3a8a', '#0ea5e9', '#f97316'], // Dark Blue, Sky Blue, Orange
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+        // --- CHART 2: Primary Market Readiness (Bar) ---
+        const ctxReadiness = document.getElementById('readinessChart').getContext('2d');
+        const readinessLabels = ['Registrasi', 'Pemesanan', 'Early Redemption'].map(l => wrapLabel(l));
+        
+        new Chart(ctxReadiness, {
+            type: 'bar',
+            data: {
+                labels: readinessLabels,
+                datasets: [
+                    {
+                        label: 'Perbankan (18)',
+                        data: [100, 100, 100],
+                        backgroundColor: '#1e3a8a'
+                    },
+                    {
+                        label: 'Sekuritas (6)',
+                        data: [100, 100, 100],
+                        backgroundColor: '#0ea5e9'
+                    },
+                    {
+                        label: 'Fintech (4)',
+                        data: [100, 100, 100],
+                        backgroundColor: '#f97316'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { callback: (val) => val + '%' }
+                    },
+                    x: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+
+        // --- CHART 3: Implementation Status (Horizontal Stacked Bar) ---
+        const ctxImpl = document.getElementById('implementationChart').getContext('2d');
+        const implLabels = ['API Pembayaran', 'Kode Wilayah Papua', 'Fitur Ubah Rekening'].map(l => wrapLabel(l));
+
+        new Chart(ctxImpl, {
+            type: 'bar',
+            data: {
+                labels: implLabels,
+                datasets: [
+                    {
+                        label: 'Sudah Implementasi',
+                        data: [23, 24, 25],
+                        backgroundColor: '#10b981', // Emerald 500
+                    },
+                    {
+                        label: 'Sedang Proses',
+                        data: [4, 3, 0],
+                        backgroundColor: '#f59e0b', // Amber 500
+                    },
+                    {
+                        label: 'Belum Ada',
+                        data: [1, 1, 3],
+                        backgroundColor: '#ef4444', // Red 500
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true, max: 28 },
+                    y: { stacked: true, grid: { display: false } }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltip,
+                    title: {
+                        display: true,
+                        text: 'Status Pemutakhiran Sistem (Jumlah Mitra)',
+                        font: { size: 14 }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 4: Secondary Market (Grouped Bar) ---
+        const ctxSec = document.getElementById('secondaryMarketChart').getContext('2d');
+        const secLabels = ['Fitur Penjualan (Apps)', 'Fitur Pembelian (Apps)'].map(l => wrapLabel(l));
+
+        new Chart(ctxSec, {
+            type: 'bar',
+            data: {
+                labels: secLabels,
+                datasets: [
+                    {
+                        label: 'Tersedia',
+                        data: [14, 13],
+                        backgroundColor: '#3b82f6' // Blue 500
+                    },
+                    {
+                        label: 'Tidak Tersedia',
+                        data: [14, 15],
+                        backgroundColor: '#94a3b8' // Slate 400
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 28 },
+                    x: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: commonTooltip
+                }
+            }
+        });
+    </script>
+</body>
+</html>
